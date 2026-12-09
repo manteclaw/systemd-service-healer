@@ -1,0 +1,39 @@
+{
+    "max_backoff_minutes": 30,
+    "services": [
+        {
+            "dependencies": [
+                {
+                    "name": "postgresql.service",
+                    "type": "service"
+                },
+                {
+                    "path": "/run/my-api/config.ready",
+                    "type": "file"
+                }
+            ],
+            "name": "my-api.service"
+        },
+        {
+            "dependencies": [
+                {
+                    "name": "my-api.service",
+                    "type": "service"
+                },
+                {
+                    "argv": [
+                        "test",
+                        "-d",
+                        "/var/lib/my-worker"
+                    ],
+                    "type": "command"
+                }
+            ],
+            "name": "my-worker.service"
+        },
+        {
+            "dependencies": [],
+            "name": "nightly-report.service"
+        }
+    ]
+}
